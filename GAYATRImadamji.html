@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gayatri 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:#070007;
+color:white;
+overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#ff4db8;
+border-radius:20px;
+}
+
+/* SECTION */
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+position:relative;
+overflow:hidden;
+padding:30px;
+}
+
+/* BLOBS */
+
+.blob{
+position:absolute;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(70px);
+background:rgba(255,0,140,.15);
+animation:blobMove 10s infinite alternate;
+}
+
+.blob2{
+background:rgba(255,90,190,.12);
+right:-100px;
+bottom:-100px;
+animation-duration:13s;
+}
+
+@keyframes blobMove{
+from{
+transform:translate(-40px,-20px);
+}
+to{
+transform:translate(40px,40px);
+}
+}
+
+/* INTRO */
+
+.intro{
+background:
+linear-gradient(
+135deg,
+#130010,
+#43002c,
+#8a0058
+);
+}
+
+/* CARD */
+
+.card{
+width:430px;
+padding:35px;
+border-radius:35px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(14px);
+text-align:center;
+box-shadow:0 0 35px #ff4db8;
+z-index:2;
+animation:fade 1.3s ease;
+}
+
+.card h1{
+font-family:Dancing Script,cursive;
+font-size:3.2rem;
+text-shadow:0 0 20px #ff8dd8;
+}
+
+/* TYPING */
+
+.typing{
+min-height:60px;
+font-size:1.1rem;
+margin:15px 0;
+}
+
+/* BUTTONS */
+
+.btn{
+padding:13px 25px;
+border:none;
+border-radius:35px;
+background:#ff4db8;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin:10px;
+box-shadow:0 0 20px #ff4db8;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 35px #ff4db8;
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+pointer-events:none;
+animation:float linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-120px);
+}
+}
+
+/* BUTTERFLY */
+
+.butterfly{
+position:absolute;
+font-size:24px;
+animation:butterfly 10s linear infinite;
+opacity:.7;
+}
+
+@keyframes butterfly{
+0%{
+transform:
+translate(-100px,100vh)
+rotate(0);
+}
+100%{
+transform:
+translate(100vw,-100px)
+rotate(360deg);
+}
+}
+
+/* SPARKLES */
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{
+opacity:.2;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1.6);
+}
+}
+
+/* EXPLOSION */
+
+.explode{
+position:absolute;
+pointer-events:none;
+animation:boom 1.2s forwards;
+}
+
+@keyframes boom{
+0%{
+opacity:1;
+transform:translate(0,0) scale(.5);
+}
+100%{
+opacity:0;
+transform:
+translate(var(--x),var(--y))
+scale(1.8);
+}
+}
+
+/* STORY */
+
+.story{
+background:
+linear-gradient(
+180deg,
+#170012,
+#2f0020
+);
+text-align:center;
+}
+
+.story h2{
+font-family:Dancing Script,cursive;
+font-size:2.8rem;
+margin-bottom:20px;
+color:#ff9fe1;
+}
+
+.story p{
+max-width:700px;
+line-height:2;
+font-size:1.1rem;
+}
+
+/* LETTER */
+
+.letter{
+background:
+rgba(255,255,255,.08);
+padding:30px;
+border-radius:30px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 25px #ff4db8;
+max-width:500px;
+text-align:center;
+}
+
+/* POPUP */
+
+.overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.65);
+z-index:90;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:
+translate(-50%,-50%);
+background:#240018;
+padding:30px;
+border-radius:25px;
+z-index:99;
+box-shadow:0 0 35px #ff4db8;
+text-align:center;
+}
+
+/* MUSIC */
+
+.music{
+position:fixed;
+bottom:10px;
+right:10px;
+z-index:100;
+}
+
+/* HEART TRAIL */
+
+.trail{
+position:absolute;
+pointer-events:none;
+font-size:20px;
+animation:trail 1s forwards;
+}
+
+@keyframes trail{
+to{
+opacity:0;
+transform:
+translateY(-30px)
+scale(1.5);
+}
+}
+
+/* FADE */
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* FOREVER */
+
+.forever{
+background:
+linear-gradient(
+135deg,
+#120010,
+#460030,
+#85005d
+);
+text-align:center;
+}
+
+.forever h1{
+font-family:Dancing Script,cursive;
+font-size:3.2rem;
+}
+
+.arrow{
+position:absolute;
+bottom:25px;
+font-size:2rem;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(10px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="blob"></div>
+<div class="blob blob2"></div>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<div class="card">
+
+<h1>
+💖 Hey Gayatri 💖
+</h1>
+
+<div
+class="typing"
+id="typing">
+</div>
+
+<button
+class="btn"
+onclick="explode(event)">
+💗 Touch My Heart
+</button>
+
+<button
+class="btn"
+onclick="popup()">
+💍 Love Game
+</button>
+
+<button
+class="btn"
+onclick="letterOpen()">
+💌 Secret Letter
+</button>
+
+<p id="msg"></p>
+
+</div>
+
+<div class="arrow">
+⬇️
+</div>
+
+</section>
+
+<!-- STORY -->
+
+<section class="story">
+
+<h2>
+✨ Just For Gayatri ✨
+</h2>
+
+<p>
+Some people enter life
+like a normal chapter...  
+but some arrive like
+a whole beautiful story 💕  
+
+Your smile feels
+like comfort and your
+presence feels magical ✨  
+
+This little website
+is just a reminder
+that you are special 💖
+</p>
+
+</section>
+
+<!-- LETTER -->
+
+<section>
+
+<div class="letter">
+
+<h2>
+💌 Love Letter
+</h2>
+
+<p id="letterText">
+Click below 😭💕
+</p>
+
+<button
+class="btn"
+onclick="showLetter()">
+Open 💖
+</button>
+
+</div>
+
+</section>
+
+<!-- FOREVER -->
+
+<section class="forever">
+
+<h1>
+Forever? 💞
+</h1>
+
+<button
+class="btn"
+onclick="foreverYes()">
+Always 💖
+</button>
+
+</section>
+
+<!-- POPUP -->
+
+<div
+class="overlay"
+id="overlay">
+</div>
+
+<div
+class="popup"
+id="pop">
+</div>
+
+<!-- MUSIC -->
+
+<audio
+autoplay
+loop
+controls
+class="music">
+
+<source
+src="Haareya Meri Pyaari Bindu 320 Kbps.mp3"
+type="audio/mpeg">
+
+</audio>
+<script>
+
+/* TYPING INTRO */
+
+const text =
+"Hey Gayatri, you make life prettier ✨💕";
+
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("typing")
+.innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(type,60);
+
+}
+
+}
+
+type();
+
+/* FLOATING HEARTS */
+
+for(let i=0;i<100;i++){
+
+let heart =
+document.createElement("div");
+
+heart.className =
+"heart";
+
+heart.innerHTML=
+["💖","💕","💘","💗"]
+[Math.floor(
+Math.random()*4
+)];
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(4+Math.random()*6)+"s";
+
+heart.style.fontSize=
+(18+Math.random()*32)+"px";
+
+document.body.appendChild(
+heart
+);
+
+}
+
+/* BUTTERFLIES */
+
+for(let i=0;i<15;i++){
+
+let b=
+document.createElement(
+"div"
+);
+
+b.className=
+"butterfly";
+
+b.innerHTML=
+"🦋";
+
+b.style.left=
+Math.random()*100+"vw";
+
+b.style.animationDuration=
+(8+Math.random()*8)
++"s";
+
+b.style.animationDelay=
+Math.random()*5
++"s";
+
+document.body.appendChild(
+b
+);
+
+}
+
+/* SPARKLES */
+
+for(let i=0;i<70;i++){
+
+let s=
+document.createElement(
+"div"
+);
+
+s.className=
+"sparkle";
+
+s.style.left=
+Math.random()*100+"vw";
+
+s.style.top=
+Math.random()*100+"vh";
+
+s.style.animationDelay=
+Math.random()*2+"s";
+
+document.body.appendChild(
+s
+);
+
+}
+
+/* HEART EXPLOSION */
+
+function explode(e){
+
+document.getElementById(
+"msg"
+).innerHTML=
+"✨ You make everything brighter 💕";
+
+for(let i=0;i<50;i++){
+
+let h=
+document.createElement(
+"div"
+);
+
+h.className=
+"explode";
+
+h.innerHTML=
+["💖","💕","💘"]
+[Math.floor(
+Math.random()*3
+)];
+
+h.style.left=
+e.clientX+"px";
+
+h.style.top=
+e.clientY+"px";
+
+h.style.fontSize=
+(20+Math.random()*20)
++"px";
+
+h.style.setProperty(
+'--x',
+(Math.random()*350-175)
++'px'
+);
+
+h.style.setProperty(
+'--y',
+(Math.random()*350-175)
++'px'
+);
+
+document.body.appendChild(
+h
+);
+
+setTimeout(
+()=>h.remove(),
+1200
+);
+
+}
+
+}
+
+/* LOVE GAME POPUP */
+
+function popup(){
+
+document.getElementById(
+"overlay"
+).style.display=
+"block";
+
+document.getElementById(
+"pop"
+).style.display=
+"block";
+
+document.getElementById(
+"pop"
+).innerHTML=
+
+`
+<h2>
+💍 Do You Love Me? 💖
+</h2>
+
+<p style="margin:10px 0">
+Choose wisely 😭💕
+</p>
+
+<button
+class="btn"
+onclick="yesLove()">
+Yes 💖
+</button>
+
+<button
+class="btn"
+id="noBtn"
+onmouseover="moveNo()">
+No 😭
+</button>
+`;
+
+}
+
+/* RUNNING NO BUTTON */
+
+function moveNo(){
+
+const btn=
+document.getElementById(
+"noBtn"
+);
+
+const pop=
+document.getElementById(
+"pop"
+);
+
+const maxX=
+pop.offsetWidth-
+btn.offsetWidth-
+20;
+
+const maxY=
+pop.offsetHeight-
+btn.offsetHeight-
+20;
+
+const x=
+Math.random()*maxX;
+
+const y=
+Math.random()*maxY;
+
+btn.style.position=
+"absolute";
+
+btn.style.left=
+x+"px";
+
+btn.style.top=
+y+"px";
+
+}
+
+/* YES CELEBRATION */
+
+function yesLove(){
+
+document.getElementById(
+"pop"
+).innerHTML=
+
+`
+<h2>
+YAYYYY 😭💖✨
+</h2>
+
+<p>
+You made this page
+100x cuter 🥹💕
+</p>
+
+<div style="
+font-size:3rem;
+margin-top:15px;">
+💖💗💕💘
+</div>
+`;
+
+confetti();
+
+}
+
+/* CONFETTI */
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let c=
+document.createElement(
+"div"
+);
+
+c.innerHTML=
+["🎉","💖","✨","💕"]
+[Math.floor(
+Math.random()*4
+)];
+
+c.style.position=
+"fixed";
+
+c.style.left=
+Math.random()*100
++"vw";
+
+c.style.top=
+"-50px";
+
+c.style.fontSize=
+(18+Math.random()*25)
++"px";
+
+c.style.transition=
+"3s linear";
+
+document.body.appendChild(
+c
+);
+
+setTimeout(()=>{
+
+c.style.top=
+"100vh";
+
+},50);
+
+setTimeout(
+()=>c.remove(),
+3000
+);
+
+}
+
+}
+
+/* SECRET LETTER */
+
+function letterOpen(){
+
+document.getElementById(
+"letterText"
+).innerHTML=
+
+`
+Some people become
+memories...  
+but some become
+comfort 💖✨
+
+Gayatri,
+this little page
+was made with
+cute chaos,
+warm feelings
+and little madness 😭💕
+`;
+
+}
+
+function showLetter(){
+
+letterOpen();
+
+}
+
+/* HEART MOUSE TRAIL */
+
+document.addEventListener(
+"mousemove",
+e=>{
+
+let t=
+document.createElement(
+"div"
+);
+
+t.className=
+"trail";
+
+t.innerHTML=
+"💖";
+
+t.style.left=
+e.pageX+"px";
+
+t.style.top=
+e.pageY+"px";
+
+document.body.appendChild(
+t
+);
+
+setTimeout(
+()=>t.remove(),
+900
+);
+
+}
+);
+
+/* RANDOM COMPLIMENTS */
+
+const msgs=[
+
+"🌸 Pretty girl detected",
+"💖 Gayatri looks extra cute",
+"✨ Main character energy",
+"💕 Someone smiled because of you",
+"🥹 Too adorable"
+
+];
+
+setInterval(()=>{
+
+document.getElementById(
+"msg"
+).innerHTML=
+
+msgs[
+Math.floor(
+Math.random()*
+msgs.length
+)
+];
+
+},4500);
+
+/* FOREVER BUTTON */
+
+function foreverYes(){
+
+confetti();
+
+alert(
+"Forever locked 😭💞✨"
+);
+
+}
+
+/* EASTER EGG */
+
+let clicks=0;
+
+document.body.addEventListener(
+"dblclick",
+()=>{
+
+clicks++;
+
+if(clicks>=3){
+
+alert(
+"SECRET 😭💖\nGayatri officially unlocked cute mode ✨"
+);
+
+clicks=0;
+
+}
+
+}
+);
+
+</script>
+
+</body>
+</html>
